@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guide — KothaFlow</title>
+    <meta name="description" content="Set up KothaFlow for free with a Groq key and learn every feature: hands-free, Command Mode, styles, dictionary, snippets and more." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="orb.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var t = localStorage.getItem('kf-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="index.html"><span class="logo-mark"></span>KothaFlow</a>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html#styles">Styles</a>
+          <a href="index.html#features">Features</a>
+          <a href="guide.html" class="active">Guide</a>
+          <a href="index.html#about">About</a>
+        </div>
+        <div class="nav-right">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          </button>
+          <a class="btn primary small" href="index.html#download">Download free</a>
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 30px">
+      <div class="wrap">
+        <div class="eyebrow reveal">Guide</div>
+        <h1 class="display reveal d1">Everything you need,<br />for free.</h1>
+        <p class="lead reveal d2">Set up KothaFlow with a free Groq key, then learn every feature in a few minutes.</p>
+        <div class="tabs os-switch reveal d3" id="osTabs">
+          <button data-os-btn="mac">macOS</button>
+          <button data-os-btn="win">Windows</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap guide-layout">
+      <nav class="toc" id="toc">
+        <div class="eyebrow">On this page</div>
+      </nav>
+
+      <main>
+        <section class="card g-section" id="free-setup" data-title="Free setup in 5 minutes">
+          <div class="eyebrow">01</div>
+          <h2>Free setup in 5 minutes</h2>
+          <p>KothaFlow is free. It uses <b>Groq</b>, which offers fast speech-to-text on a free plan. You create your own free key once, and KothaFlow does the rest.</p>
+          <ol class="g-steps">
+            <li>
+              <span class="num">1</span>
+              <div>
+                <b>Install KothaFlow</b>
+                <div class="d" data-os="mac">Open the <b>.dmg</b> and drag KothaFlow into Applications. If macOS says it can’t verify the developer, open System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</div>
+                <div class="d" data-os="win">Run <b>KothaFlow-Setup-x64.exe</b>. If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>. This appears because the app isn’t code-signed yet.</div>
+              </div>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <div>
+                <b>Create a free Groq account</b>
+                <div class="d">Go to <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> and sign up with Google, GitHub or email. No credit card is needed for the free plan.</div>
+              </div>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <div>
+                <b>Create your API key</b>
+                <div class="d">Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, click <b>Create API Key</b>, name it (e.g. “KothaFlow”) and copy it. It starts with <code>gsk_</code>. Groq shows it only once, so paste it right away.</div>
+              </div>
+            </li>
+            <li>
+              <span class="num">4</span>
+              <div>
+                <b>Paste the key into KothaFlow</b>
+                <div class="d">On the Home screen (or Settings → Groq), paste the key and click <b>Save key</b>. KothaFlow checks it with Groq and stores it encrypted on your computer.</div>
+              </div>
+            </li>
+            <li>
+              <span class="num">5</span>
+              <div>
+                <b data-os="mac">Allow Microphone and Accessibility</b><b data-os="win">Allow the microphone</b>
+                <div class="d" data-os="mac">Click <b>Allow microphone</b> and <b>Allow Accessibility</b> on the Home screen, then switch KothaFlow on in System Settings → Privacy &amp; Security → Accessibility. Accessibility lets KothaFlow notice your talk key in other apps and paste for you.</div>
+                <div class="d" data-os="win">If nothing is recorded, open Settings → Privacy &amp; security → Microphone and allow desktop apps to use the microphone.</div>
+              </div>
+            </li>
+            <li>
+              <span class="num">6</span>
+              <div>
+                <b>Start talking</b>
+                <div class="d">Click where you want to type, hold <kbd data-os="mac">Right Option</kbd><kbd data-os="win">Right Ctrl</kbd>, speak, and let go.</div>
+              </div>
+            </li>
+          </ol>
+          <div class="tip"><b>Tip</b>Your key is only used between your computer and Groq. Never share it. If it leaks, delete it at console.groq.com/keys and create a new one.</div>
+        </section>
+
+        <section class="card g-section" id="free-limits" data-title="Free plan limits">
+          <div class="eyebrow">02</div>
+          <h2>Free plan limits</h2>
+          <p>Groq’s free plan has hourly and daily limits. For speech it’s roughly <b>2 hours of audio per hour</b> and <b>8 hours per day</b> — far more than most people dictate. Each recording counts as at least 10 seconds. Limits can change; check <a href="https://console.groq.com/settings/limits" target="_blank" rel="noopener">your limits on Groq</a>.</p>
+          <table class="g-table">
+            <thead><tr><th>If this happens…</th><th>KothaFlow does this</th></tr></thead>
+            <tbody>
+              <tr><td>The speech limit is reached</td><td>The pill shows “Groq free limit reached” with how long to wait.</td></tr>
+              <tr><td>The text clean-up limit is reached</td><td>Your words are still pasted, with basic on-device clean-up.</td></tr>
+              <tr><td>You want more room</td><td>Switch the clean-up model to <b>llama-3.1-8b-instant</b> in Style — it has the highest free limits.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card g-section" id="talking" data-title="Talking">
+          <div class="eyebrow">03</div>
+          <h2>Talking</h2>
+          <table class="g-table">
+            <thead><tr><th>Action</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Dictate</td><td>Hold your talk key, speak, release.</td></tr>
+              <tr><td>Hands-free</td><td>Double-tap the key. Talk as long as you like, then tap once to finish.</td></tr>
+              <tr><td>Cancel</td><td>Press <kbd>Esc</kbd> while recording. Nothing is sent or pasted.</td></tr>
+              <tr><td>Where text goes</td><td>Wherever your blinking cursor is — any app, browser, chat or editor.</td></tr>
+              <tr><td>Paste the last result again</td><td>Menu-bar / tray icon → <b>Copy last dictation</b>.</td></tr>
+            </tbody>
+          </table>
+          <p>While you talk, a small black <b>pill</b> appears at the bottom of the screen. Its orb grows with your voice; when you let go it shows “Transcribing…” and “Polishing…”, then the text is pasted.</p>
+          <div class="tip"><b>Tip</b>Pick a talk key you rarely type with — it keeps its normal job. Change it in Settings → Talking.</div>
+        </section>
+
+        <section class="card g-section" id="formatting" data-title="Smart formatting">
+          <div class="eyebrow">04</div>
+          <h2>Smart formatting</h2>
+          <p>With <b>AI clean-up</b> on, KothaFlow removes “um”s, stutters and false starts, adds punctuation and capitals, and writes numbers, emails and dates properly. Each feature can be switched on or off in <b>Style</b>.</p>
+          <table class="g-table">
+            <thead><tr><th>You say</th><th>You get</th></tr></thead>
+            <tbody>
+              <tr><td>“um so send it tomorrow”</td><td>Send it tomorrow.</td></tr>
+              <tr><td>“coffee at 2, actually 3”</td><td>Coffee at 3.</td></tr>
+              <tr><td>“one eggs two milk three bread”</td><td>1. Eggs<br />2. Milk<br />3. Bread</td></tr>
+              <tr><td>“sounds good new line thanks”</td><td>Sounds good<br />Thanks</td></tr>
+              <tr><td>“see you soon press enter”</td><td>Pastes “See you soon” and presses Enter.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card g-section" id="command-mode" data-title="Command Mode">
+          <div class="eyebrow">05</div>
+          <h2>Command Mode</h2>
+          <p>Select any text, hold your talk key and say <b>“Hey Kotha”</b> followed by an instruction. Let go, and the selection is replaced. With nothing selected, KothaFlow writes new text at your cursor.</p>
+          <table class="g-table">
+            <thead><tr><th>Try saying</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>“Hey Kotha, make this more formal”</td><td>A polished, professional version</td></tr>
+              <tr><td>“Hey Kotha, translate this to Bengali”</td><td>The text in Bengali</td></tr>
+              <tr><td>“Hey Kotha, make it shorter”</td><td>A concise version</td></tr>
+              <tr><td>“Hey Kotha, write a polite reply saying I’ll join at 5”</td><td>New text at your cursor</td></tr>
+            </tbody>
+          </table>
+          <div class="tip"><b>Tip</b>Change the wake word in Settings → Command Mode.</div>
+        </section>
+
+        <section class="card g-section" id="styles" data-title="Styles">
+          <div class="eyebrow">06</div>
+          <h2>Styles</h2>
+          <table class="g-table">
+            <thead><tr><th>Style</th><th>Best for</th></tr></thead>
+            <tbody>
+              <tr><td>Clean</td><td>Anything — neutral, tidy text</td></tr>
+              <tr><td>Email</td><td>Paragraphs, greeting and a polite tone</td></tr>
+              <tr><td>Chat</td><td>Short, casual messages for WhatsApp, Messenger or Slack</td></tr>
+              <tr><td>AI prompt</td><td>Clear, structured instructions for ChatGPT, Claude or Gemini</td></tr>
+              <tr><td>Notes</td><td>Bullet points</td></tr>
+              <tr><td>Custom</td><td>Your own rules, e.g. “British spelling, no exclamation marks”</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card g-section" id="dictionary" data-title="Dictionary & Snippets">
+          <div class="eyebrow">07</div>
+          <h2>Dictionary &amp; Snippets</h2>
+          <p><b>Dictionary</b> teaches KothaFlow names, brands and jargon. Add how a word should be written and, optionally, how it tends to be heard — “n eight n” becomes <b>n8n</b>. Dictionary words are also sent to Groq as hints.</p>
+          <p><b>Snippets</b> paste longer text from a short phrase. Add “my booking link” → your full link, and saying it pastes the link — even inside a longer sentence.</p>
+        </section>
+
+        <section class="card g-section" id="language" data-title="Language & microphone">
+          <div class="eyebrow">08</div>
+          <h2>Language &amp; microphone</h2>
+          <p>In <b>Settings → Talking</b>, choose <b>Auto-detect</b> or one of 40+ languages, including Bengali, Hindi and Urdu. Pick a microphone and click <b>Refresh</b> after plugging in a headset. The <b>Turbo</b> speech model is faster; <b>Large v3</b> is slightly more accurate.</p>
+        </section>
+
+        <section class="card g-section" id="insights" data-title="Insights & history">
+          <div class="eyebrow">09</div>
+          <h2>Insights &amp; history</h2>
+          <p><b>Home</b> shows your speaking speed, fixes made, total words, word mix, a 14-day chart and your streak. <b>History</b> keeps past dictations so you can search, copy or delete them — or pause saving entirely.</p>
+        </section>
+
+        <section class="card g-section" id="privacy" data-title="Privacy & your data">
+          <div class="eyebrow">10</div>
+          <h2>Privacy &amp; your data</h2>
+          <p>Audio and text go <b>only to Groq</b>, using your key, at the moment you dictate. KothaFlow has no servers, accounts or analytics. Everything else stays on your computer in
+            <code data-os="mac">~/Library/Application Support/KothaFlow</code><code data-os="win">%APPDATA%\KothaFlow</code>.
+            Export or import your setup from Settings → Your data (your key is never exported).</p>
+        </section>
+
+        <section class="card g-section g-faq" id="troubleshooting" data-title="Troubleshooting">
+          <div class="eyebrow">11</div>
+          <h2>Troubleshooting</h2>
+          <details>
+            <summary>Nothing happens when I hold the key</summary>
+            <p data-os="mac">Check System Settings → Privacy &amp; Security → Accessibility → KothaFlow is on. After an update, remove KothaFlow there with “−” and add it again.</p>
+            <p data-os="win">Make sure KothaFlow is running (icon in the system tray). Some antivirus tools block keyboard listeners — allow KothaFlow if asked.</p>
+          </details>
+          <details>
+            <summary>The pill appears but no text is pasted</summary>
+            <p>Click inside a text box first so there’s a blinking cursor. <span data-os="win">Windows can’t paste into apps running as Administrator unless KothaFlow also runs as Administrator.</span><span data-os="mac">Accessibility permission is also needed to paste.</span></p>
+          </details>
+          <details>
+            <summary>It says “No speech heard”</summary>
+            <p>Check the microphone in Settings → Talking, speak a little louder, or hold the key a moment longer.</p>
+          </details>
+          <details>
+            <summary>The wrong language comes out</summary>
+            <p>Choose your language instead of Auto-detect in Settings → Talking.</p>
+          </details>
+          <details>
+            <summary>“Groq rejected the API key”</summary>
+            <p>The key was deleted or mistyped. Create a new one at console.groq.com/keys and save it in Settings.</p>
+          </details>
+          <details>
+            <summary>My talk key types a character</summary>
+            <p>The key keeps its normal job. Choose Right Option/Alt, Right Ctrl, or a spare key like F13.</p>
+          </details>
+        </section>
+
+        <section class="card g-section" id="shortcuts" data-title="Quick reference">
+          <div class="eyebrow">12</div>
+          <h2>Quick reference</h2>
+          <table class="g-table">
+            <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Hold <kbd data-os="mac">Right Option</kbd><kbd data-os="win">Right Ctrl</kbd></td><td>Talk, release to paste</td></tr>
+              <tr><td>Double-tap the key</td><td>Hands-free; tap again to stop</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Cancel recording</td></tr>
+              <tr><td>Select text + “Hey Kotha, …”</td><td>Command Mode</td></tr>
+              <tr><td>“new line” / “new paragraph”</td><td>Line breaks</td></tr>
+              <tr><td>“… press enter”</td><td>Paste and press Enter</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html"><span class="logo-mark"></span>KothaFlow</a>
+          <p class="muted" style="margin: 12px 0 0">Free voice dictation for macOS and Windows. Made by Sahan Islam.</p>
+        </div>
+        <div class="foot-links">
+          <div><b>Product</b><a href="index.html#features">Features</a><a href="index.html#download">Download</a></div>
+          <div><b>Connect</b><a href="https://instagram.com/sahan_islaam" target="_blank" rel="noopener">Instagram</a><a href="index.html#about">About</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        // OS switch (remembers choice; defaults to the visitor's OS)
+        var saved = localStorage.getItem('kf-os');
+        var os = saved || (/Win/i.test(navigator.userAgent) ? 'win' : 'mac');
+        function setOs(v) {
+          os = v;
+          document.body.classList.toggle('os-win', v === 'win');
+          document.querySelectorAll('[data-os-btn]').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.osBtn === v);
+          });
+          localStorage.setItem('kf-os', v);
+        }
+        document.querySelectorAll('[data-os-btn]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setOs(b.dataset.osBtn);
+          });
+        });
+        setOs(os);
+
+        // table of contents + scroll spy
+        var toc = document.getElementById('toc');
+        var secs = Array.prototype.slice.call(document.querySelectorAll('.g-section'));
+        secs.forEach(function (s, i) {
+          var a = document.createElement('a');
+          a.href = '#' + s.id;
+          a.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '</span>' + s.dataset.title;
+          toc.appendChild(a);
+        });
+        var links = toc.querySelectorAll('a');
+        addEventListener(
+          'scroll',
+          function () {
+            var cur = 0;
+            secs.forEach(function (s, i) {
+              if (s.getBoundingClientRect().top < 140) cur = i;
+            });
+            links.forEach(function (a, i) {
+              a.classList.toggle('active', i === cur);
+            });
+          },
+          { passive: true },
+        );
+      })();
+    </script>
+  </body>
+</html>

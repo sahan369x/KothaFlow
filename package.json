@@ -1,0 +1,106 @@
+{
+  "name": "kothaflow",
+  "productName": "KothaFlow",
+  "version": "0.1.0",
+  "description": "Free hold-to-talk voice dictation for macOS and Windows, powered by your own Groq API key.",
+  "main": "dist/main/index.js",
+  "author": "KothaFlow",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --prod",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "typecheck": "tsc --noEmit -p .",
+    "icons": "node scripts/make-icons.mjs",
+    "dist": "npm run build:prod && electron-builder",
+    "dist:mac": "npm run build:prod && electron-builder --mac --arm64 --x64",
+    "dist:win": "npm run build:prod && electron-builder --win --x64 --arm64",
+    "release": "npm run build:prod && electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.kothaflow.app",
+    "productName": "KothaFlow",
+    "copyright": "Copyright © 2026 KothaFlow",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**"
+    ],
+    "npmRebuild": false,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "YOUR_GITHUB_USERNAME",
+        "repo": "KothaFlow",
+        "releaseType": "release"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg"
+        },
+        {
+          "target": "zip"
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "KothaFlow listens while you hold your talk key so it can type what you say.",
+        "NSAppleEventsUsageDescription": "KothaFlow pastes your dictated text into the app you are using."
+      },
+      "artifactName": "KothaFlow-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "KothaFlow ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis"
+        }
+      ],
+      "artifactName": "KothaFlow-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KothaFlow",
+      "artifactName": "KothaFlow-Setup-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  }
+}

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KothaFlow — free voice dictation for Mac &amp; Windows</title>
+    <meta
+      name="description"
+      content="Hold a key, speak, let go. KothaFlow turns your voice into clean, polished text in any app on macOS and Windows. Free, private, and powered by your own Groq key."
+    />
+    <meta property="og:title" content="KothaFlow — your voice, on the page" />
+    <meta property="og:description" content="Free voice dictation for Mac & Windows. Hold a key, speak, let go." />
+    <meta property="og:image" content="assets/icon.png" />
+    <meta name="theme-color" content="#faf9f7" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="orb.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // apply saved/OS theme before paint
+      (function () {
+        var t = localStorage.getItem('kf-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ================= PROMO BAR (always shown) ================= -->
+    <a class="promo" href="#pricing" lang="bn">
+      <span class="promo-pill">১০০% ফ্রি</span>
+      <span><b>সম্পূর্ণ বিনামূল্যে</b> · বাংলায় কথা বলুন, লেখা হয়ে যাবে</span>
+      <span class="promo-en" lang="en">Free forever · Speaks Bangla · No subscription</span>
+      <span class="promo-arrow">→</span>
+    </a>
+
+    <!-- ================= NAV ================= -->
+    <nav class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top"><span class="logo-mark"></span>KothaFlow</a>
+        <div class="nav-links" id="navLinks">
+          <a href="#pricing">Pricing</a>
+          <a href="#bangla" lang="bn">বাংলা</a>
+          <a href="#features">Features</a>
+          <a href="#styles">Styles</a>
+          <a href="#setup">Setup</a>
+          <a href="guide.html">Guide</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="nav-right">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          </button>
+          <a class="btn primary small" href="#download">Download free</a>
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge reveal"><b>100% FREE</b> Voice dictation for macOS &amp; Windows · <span lang="bn">বাংলা সাপোর্ট</span></span>
+          <h1 class="display reveal d1">Your voice,<br />on the page.</h1>
+          <p class="hero-bn reveal d1" lang="bn">বিনামূল্যে ভয়েস টাইপিং — বাংলা আর ইংরেজি, দুটোতেই।</p>
+          <p class="lead reveal d2">
+            Hold a key, speak, let go. KothaFlow turns what you say into clean, polished text wherever your cursor is —
+            emails, docs, chats, code and AI prompts. No subscription, ever.
+          </p>
+          <div class="hero-facts reveal d2">
+            <div><b>৳0</b><span>forever, no card</span></div>
+            <div><b lang="bn">বাংলা</b><span>+ 40 languages</span></div>
+            <div><b>∞</b><span>no weekly word cap</span></div>
+          </div>
+          <div class="hero-cta reveal d3">
+            <a class="btn primary" href="#download" id="heroDownload">
+              <span id="heroOsIcon"></span><span id="heroDownloadText">Download free</span>
+            </a>
+            <a class="btn" href="#features">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+              See how it works
+            </a>
+          </div>
+          <p class="hero-note reveal d3">Works with a free Groq key · No account · Your words stay on your computer</p>
+        </div>
+        <div class="hero-visual reveal d2" id="heroVisual">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="orb" id="heroOrb"><i></i><i></i><i></i><i></i><span></span></div>
+          <div class="float-chip c1" lang="bn">
+            <div class="eyebrow">আপনি বললেন</div>
+            <span class="muted"><i>“আমি কাল অফিসে আসতে পারব না”</i></span>
+          </div>
+          <div class="float-chip c2">
+            <div class="eyebrow">KothaFlow wrote</div>
+            <span lang="bn">আমি কাল অফিসে আসতে পারব না।</span>
+          </div>
+          <div class="float-chip c3"><b>৳0</b> · Free forever</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="works">
+      <div class="eyebrow">Works everywhere you type</div>
+      <div class="marquee">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Pricing</div>
+          <h2 class="h2">The same idea.<br />Without the bill.</h2>
+          <p class="lead">Wispr Flow is the market-standard voice dictation app. KothaFlow gives you hold-to-talk dictation with AI clean-up for free.</p>
+          <p class="lead bn-lead" lang="bn">মাসে প্রায় ৳১,৮৫০ খরচ না করে, একই কাজ করুন একদম ফ্রিতে।</p>
+        </div>
+
+        <div class="price-cards">
+          <div class="card price reveal">
+            <div class="eyebrow">Wispr Flow Pro</div>
+            <div class="price-num"><s>$15</s><span>/month</span></div>
+            <div class="price-bdt">≈ ৳1,850 every month</div>
+            <div class="price-sub">or $144/year (≈ ৳17,700) billed yearly</div>
+            <ul class="ticks muted-ticks">
+              <li>Free plan limited to about 2,000 words a week on desktop</li>
+              <li>Account required</li>
+              <li>Upgrading needs an international card</li>
+            </ul>
+          </div>
+          <div class="card price best reveal d1">
+            <span class="best-tag">Free forever</span>
+            <div class="eyebrow">KothaFlow</div>
+            <div class="price-num">৳0<span>/forever</span></div>
+            <div class="price-bdt" lang="bn">সম্পূর্ণ বিনামূল্যে</div>
+            <div class="price-sub">Uses Groq’s free plan with your own key</div>
+            <ul class="ticks">
+              <li>No weekly word cap (Groq’s free plan allows about 2 hours of audio an hour)</li>
+              <li>No account, no card, no bKash or Nagad payment — nothing to pay</li>
+              <li><span lang="bn">বাংলা</span> + 40 more languages</li>
+            </ul>
+            <a class="btn primary" href="#download">Download free</a>
+          </div>
+        </div>
+
+        <div class="card compare-table reveal">
+          <table>
+            <thead>
+              <tr><th></th><th>Wispr Flow</th><th class="us">KothaFlow</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monthly price</td><td>$15 (≈ ৳1,850)</td><td class="us">৳0</td></tr>
+              <tr><td>Yearly price</td><td>$144 (≈ ৳17,700)</td><td class="us">৳0</td></tr>
+              <tr><td>Free plan</td><td>~2,000 words / week</td><td class="us">No weekly word cap</td></tr>
+              <tr><td>Hold-to-talk &amp; hands-free</td><td class="yes">✓</td><td class="us yes">✓</td></tr>
+              <tr><td>AI clean-up, backtrack, lists</td><td class="yes">✓</td><td class="us yes">✓</td></tr>
+              <tr><td>Rewrite selected text by voice</td><td class="yes">✓</td><td class="us yes">✓ Command Mode</td></tr>
+              <tr><td>Dictionary &amp; snippets</td><td class="yes">✓</td><td class="us yes">✓</td></tr>
+              <tr><td>Bangla (<span lang="bn">বাংলা</span>)</td><td class="yes">✓</td><td class="us yes">✓</td></tr>
+              <tr><td>Account needed</td><td>Yes</td><td class="us">No</td></tr>
+              <tr><td>History &amp; stats</td><td>In your account</td><td class="us">Only on your computer</td></tr>
+              <tr><td>Platforms</td><td>Mac, Windows, iPhone, Android</td><td class="us">Mac, Windows</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint">Wispr Flow prices from public sources, December 2026; they may change. Taka amounts use about ৳123 per US dollar. KothaFlow is not affiliated with Wispr Flow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BANGLA ================= -->
+    <section class="block" id="bangla" lang="bn">
+      <div class="wrap">
+        <div class="bangla-band reveal">
+          <div class="bangla-grid">
+            <div>
+              <div class="eyebrow" lang="en">Made for Bangla speakers</div>
+              <h2 class="h2">বাংলায় বলুন,<br />বাংলায় লিখুন।</h2>
+              <p class="lead">টাইপ করার ঝামেলা ছাড়াই ফেসবুক, মেসেঞ্জার, হোয়াটসঅ্যাপ, জিমেইল বা ওয়ার্ডে — যেখানে কার্সর, সেখানেই লেখা। একদম ফ্রি।</p>
+              <p class="lead en-lead" lang="en">Speak Bangla and get Bangla text in any app — free, with no subscription and no card.</p>
+              <div class="hero-cta">
+                <a class="btn primary" href="#download">ফ্রি ডাউনলোড করুন</a>
+                <a class="btn" href="guide.html#language">কীভাবে সেটআপ করবেন</a>
+              </div>
+            </div>
+            <div class="bn-cards">
+              <div class="card bn-card">
+                <div class="eyebrow">আপনি বললেন</div>
+                <p class="said">“ভাই কালকে মিটিংটা তিনটায় না চারটায় করি”</p>
+                <div class="rule"></div>
+                <div class="eyebrow">KothaFlow লিখল</div>
+                <p class="wrote">ভাই, কালকের মিটিংটা চারটায় করি।</p>
+              </div>
+              <div class="card bn-card">
+                <div class="eyebrow">Command Mode</div>
+                <p class="said">“Hey Kotha, translate this to Bangla”</p>
+                <div class="rule"></div>
+                <p class="wrote">Thanks for your help! → আপনার সাহায্যের জন্য ধন্যবাদ!</p>
+              </div>
+            </div>
+          </div>
+          <div class="bn-points">
+            <div><b>৳০ খরচ</b><span>কোনো সাবস্ক্রিপশন নেই, কার্ড বা বিকাশ লাগবে না।</span></div>
+            <div><b>বাংলা ও ইংরেজি</b><span>Settings থেকে Bengali বেছে নিন, অথবা Auto-detect রাখুন।</span></div>
+            <div><b>অনুবাদ</b><span>যেকোনো লেখা সিলেক্ট করে বলুন “Hey Kotha, translate this to Bangla”।</span></div>
+            <div><b>প্রাইভেট</b><span>আপনার লেখা ও হিস্ট্রি শুধু আপনার কম্পিউটারেই থাকে।</span></div>
+          </div>
+          <p class="fineprint" lang="en">Tip: for the best Bangla accuracy, choose <b>Bengali</b> as the language and <b>Whisper Large v3</b> as the speech model in Settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STYLES ================= -->
+    <section class="block" id="styles">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Styles</div>
+          <h2 class="h2">Say it messy.<br />Get it polished.</h2>
+          <p class="lead">Pick a style and KothaFlow writes the way the moment needs — a crisp email, a casual chat, or a perfect prompt for your AI.</p>
+        </div>
+        <div class="tabs reveal" id="styleTabs"></div>
+        <div class="ba reveal d1">
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom: 14px">You said</div>
+            <div class="ba-in" id="baIn"></div>
+          </div>
+          <div class="ba-arrow">
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </div>
+          <div class="card" style="background: var(--bg)">
+            <div class="eyebrow" style="margin-bottom: 14px">KothaFlow wrote</div>
+            <div class="ba-out" id="baOut"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="block" id="features">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Features</div>
+          <h2 class="h2">Simple on the surface.<br />A lot underneath.</h2>
+          <p class="lead">Everything the expensive dictation apps do — and it’s free.</p>
+        </div>
+        <div class="features" id="featureGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= COMMAND MODE ================= -->
+    <section class="block" id="command">
+      <div class="wrap cmd">
+        <div class="reveal">
+          <div class="eyebrow">Command Mode</div>
+          <h2 class="h2">Edit with<br />your voice.</h2>
+          <p class="lead">Select any text, hold your key and say <b>“Hey Kotha”</b> plus what you want. KothaFlow rewrites it in place.</p>
+          <div class="cmd-list" id="cmdList"></div>
+        </div>
+        <div class="card doc reveal d1">
+          <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Mail — Reply</div>
+          <p id="cmdDoc"></p>
+          <div class="pill" id="cmdPill" style="opacity: 0">
+            <div class="orb"><i></i><i></i><i></i><i></i><span></span></div>
+            <span class="label" id="cmdLabel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="block" id="insights">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Insights</div>
+          <h2 class="h2">See how much<br />you’ve said.</h2>
+          <p class="lead">Your speed, your streak and your word mix — calculated on your computer, never uploaded.</p>
+        </div>
+        <div class="insights" id="insightsGrid">
+          <div class="card reveal">
+            <div class="stat-num" data-count="158">0</div>
+            <div class="eyebrow" style="margin-top: 6px">Words per minute</div>
+            <div class="gauge">
+              <svg viewBox="0 0 160 96">
+                <path class="track" d="M 14 86 A 66 66 0 0 1 146 86" pathLength="100" />
+                <path class="fill" id="gaugeFill" d="M 14 86 A 66 66 0 0 1 146 86" pathLength="100" />
+              </svg>
+              <div class="gauge-label"><span class="muted" style="font-size: 13px">vs typing</span><b>4.0×</b></div>
+            </div>
+          </div>
+          <div class="card reveal d1">
+            <div class="stat-num" data-count="25372">0</div>
+            <div class="eyebrow" style="margin-top: 6px">Fixes made by KothaFlow</div>
+            <div class="rule"></div>
+            <div class="kv"><span>24,414 words cleaned</span></div>
+            <div class="kv"><span>958 dictionary fixes</span></div>
+            <div class="kv"><span>49h 39m saved</span></div>
+          </div>
+          <div class="card reveal d2">
+            <div class="row-top">
+              <div class="stat-num" data-count="159576">0</div>
+              <span class="badge">↗ 1,046 today</span>
+            </div>
+            <div class="eyebrow" style="margin-top: 6px">Total words dictated</div>
+            <div class="rule"></div>
+            <div style="font-size: 15px">You’ve written 1.8 complete books!</div>
+            <div class="spark" id="spark"></div>
+          </div>
+          <div class="wide2">
+            <div class="card reveal">
+              <div class="row-top"><div class="h3">Your word mix</div><span class="eyebrow">1,460 dictations</span></div>
+              <div class="bd" id="bd"></div>
+            </div>
+            <div class="card reveal d1" id="streakCard">
+              <div class="row-top"><div class="h3">23 day streak</div><span class="eyebrow">Longest | 41 days</span></div>
+              <div class="heat" id="heat"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALCULATOR ================= -->
+    <section class="block" id="savings">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Time &amp; money</div>
+          <h2 class="h2">Talk about 3× faster<br />than you type.</h2>
+        </div>
+        <div class="calc">
+          <div class="card reveal">
+            <div class="slider-row">
+              <label>Words you write per day <b id="wordsVal"></b></label>
+              <input type="range" id="wordsRange" min="200" max="10000" step="100" value="2500" />
+            </div>
+            <div class="slider-row">
+              <label>Your typing speed <b id="wpmVal"></b></label>
+              <input type="range" id="wpmRange" min="20" max="100" step="1" value="40" />
+            </div>
+            <div class="slider-row" style="margin-bottom: 0">
+              <label>Your speaking speed <b id="speakVal"></b></label>
+              <input type="range" id="speakRange" min="100" max="200" step="5" value="150" />
+            </div>
+          </div>
+          <div class="card result reveal d1">
+            <div>
+              <div class="eyebrow">You’d save every year</div>
+              <div class="big-num" id="hoursSaved">0h</div>
+              <div style="opacity: 0.7">of typing — that’s <b id="daysSaved">0</b> full work days.</div>
+            </div>
+            <div class="compare">
+              <div><span>Wispr Flow Pro</span><b>$15/mo</b><span>≈ ৳1,850 a month</span></div>
+              <div><span>KothaFlow</span><b>৳0 forever</b><span lang="bn">সম্পূর্ণ ফ্রি</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETUP ================= -->
+    <section class="block" id="setup">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Free setup</div>
+          <h2 class="h2">Ready in three steps.</h2>
+          <p class="lead">No account with us. No credit card anywhere. About five minutes, start to finish.</p>
+        </div>
+        <div class="steps3">
+          <div class="card step3 reveal">
+            <div class="big">01</div>
+            <div class="h3">Download KothaFlow</div>
+            <p>Get the free app for macOS or Windows and install it like any other app.</p>
+            <a class="link" href="#download">Download ↓</a>
+          </div>
+          <div class="card step3 reveal d1">
+            <div class="big">02</div>
+            <div class="h3">Get a free Groq key</div>
+            <p>Sign up at Groq, create an API key and paste it into KothaFlow. It powers fast, accurate speech-to-text.</p>
+            <a class="link" href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys ↗</a>
+          </div>
+          <div class="card step3 reveal d2">
+            <div class="big">03</div>
+            <div class="h3">Hold a key and talk</div>
+            <p>Hold <kbd>Right Option</kbd> on Mac or <kbd>Right Ctrl</kbd> on Windows, speak, and let go.</p>
+            <a class="link" href="guide.html">Read the full guide →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVACY ================= -->
+    <section class="block" id="privacy" style="padding-top: 20px">
+      <div class="wrap">
+        <div class="band reveal">
+          <div class="orb"><i></i><i></i><i></i><i></i><span></span></div>
+          <div class="band-grid">
+            <div>
+              <div class="eyebrow">Privacy</div>
+              <h2 class="h2">Your words<br />stay yours.</h2>
+              <p class="lead">KothaFlow has no servers, no accounts and no tracking. Audio goes straight from your computer to Groq with your own key — nowhere else.</p>
+            </div>
+            <div class="band-points">
+              <div><b>No account</b><span>Nothing to sign up for with us.</span></div>
+              <div><b>Local history</b><span>Stats, history and dictionary live on your disk.</span></div>
+              <div><b>Encrypted key</b><span>Stored with your system’s keychain.</span></div>
+              <div><b>No analytics</b><span>Zero telemetry. We don’t even know you use it.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">About</div>
+          <h2 class="h2">Typing should<br />be free.</h2>
+          <p class="lead"><i>Kotha</i> (কথা) means “words” or “speech” in Bengali.</p>
+        </div>
+        <div class="about">
+          <div class="card creator reveal">
+            <div class="avatar">
+              <div class="orb"><i></i><i></i><i></i><i></i><span></span></div>
+              <span>SI</span>
+            </div>
+            <div class="eyebrow">Creator of KothaFlow</div>
+            <div class="name">Sahan Islam</div>
+            <div class="socials" id="socials"></div>
+          </div>
+          <div class="card mission reveal d1">
+            <div class="eyebrow">Why KothaFlow exists</div>
+            <div class="quote">Voice typing shouldn’t be a luxury.</div>
+            <p>Good dictation tools save hours every week, but the best ones charge a lot of money every month. I built KothaFlow so that anyone can speak instead of type, easily and accessibly, without paying for it.</p>
+            <p>It uses free speech technology from Groq with your own key, and everything else stays on your own computer. Hold a key, say what you mean, and clean text appears wherever you’re typing.</p>
+            <p class="sig">— Sahan Islam</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="block" id="faq" style="padding-top: 40px">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="h2">Questions, answered.</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Is KothaFlow really free?</summary>
+            <p>Yes. The app is free, and it uses Groq’s free plan with your own API key. Most people never come close to the free limits (about 2 hours of audio per hour and 8 hours per day).</p>
+          </details>
+          <details>
+            <summary>Do I need a credit card for Groq?</summary>
+            <p>No. You can sign up at console.groq.com with Google, GitHub or email and create a free API key without any payment details.</p>
+          </details>
+          <details>
+            <summary>Where does my audio go?</summary>
+            <p>Only to Groq, using your key, at the moment you dictate. KothaFlow has no servers. Your history, stats, dictionary and snippets stay on your computer.</p>
+          </details>
+          <details>
+            <summary>Does it work in Bangla? <span lang="bn">বাংলায় কাজ করে?</span></summary>
+            <p>Yes. Choose Bengali (বাংলা) in Settings → Talking, or leave Auto-detect on, and speak — the text is written in Bangla script. Command Mode can also translate selected text to or from Bangla. For the best accuracy, use the Whisper Large v3 speech model.</p>
+          </details>
+          <details>
+            <summary>Which languages does it support?</summary>
+            <p>40+ languages including English, Bengali, Hindi, Urdu, Spanish, Arabic, French and more. Choose Auto-detect or pick your language in Settings.</p>
+          </details>
+          <details>
+            <summary>Why does Windows or macOS show a warning?</summary>
+            <p>The app isn’t code-signed yet. On Windows click <b>More info → Run anyway</b>. On macOS open System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
+          </details>
+          <details>
+            <summary>Does it work in every app?</summary>
+            <p>Yes — anywhere you can type: browsers, Word, Google Docs, Slack, WhatsApp, Notion, VS Code, ChatGPT and more. Text is pasted at your cursor.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOWNLOAD / CTA ================= -->
+    <section class="cta" id="download">
+      <div class="wrap">
+        <div class="orb reveal"><i></i><i></i><i></i><i></i><span></span></div>
+        <div class="eyebrow reveal">Download</div>
+        <h2 class="h2 reveal d1">Stop typing everything.</h2>
+        <p class="lead reveal d1" style="margin: 0 auto">Free for macOS and Windows. Version <span id="ver"></span>.</p>
+        <div class="hero-cta reveal d2" id="downloads"></div>
+        <p class="hero-note reveal d3">
+          <a href="#" id="allReleases" style="border-bottom: 1px solid currentColor">All downloads &amp; release notes</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="#top"><span class="logo-mark"></span>KothaFlow</a>
+          <p class="muted" style="margin: 12px 0 0; max-width: 320px">Free voice dictation for macOS and Windows. Made by Sahan Islam.</p>
+        </div>
+        <div class="foot-links">
+          <div>
+            <b>Product</b>
+            <a href="#features">Features</a>
+            <a href="#command">Command Mode</a>
+            <a href="#download">Download</a>
+          </div>
+          <div>
+            <b>Learn</b>
+            <a href="guide.html">Guide</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div>
+            <b>Connect</b>
+            <a href="https://instagram.com/sahan_islaam" target="_blank" rel="noopener">Instagram</a>
+            <a href="#about">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

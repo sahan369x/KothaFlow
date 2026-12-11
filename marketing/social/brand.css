@@ -1,0 +1,273 @@
+/* KothaFlow social kit — brand tokens, base post frame and reusable components.
+   Mirrors src/renderer/app.css + website/styles.css. Copy-only; never edit the app's files. */
+@import url('assets/orb.css');
+
+:root,
+.post {
+  --frame: #eeede9;
+  --bg: #faf9f7;
+  --card: #f4f3ef;
+  --card-2: #ecebe6;
+  --line: #e4e1da;
+  --text: #191918;
+  --muted: #76746e;
+  --ink: #121212;
+  --ink-text: #ffffff;
+  --t1: #1d5b57;
+  --t2: #3a9488;
+  --t3: #7ec4b8;
+  --t4: #cde8e1;
+  --sand: #cdc4b4;
+  --empty: #e9e6df;
+  --badge-bg: #dff3ec;
+  --badge-text: #1d6b55;
+  --logo: url('assets/logo.svg');
+
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI Variable', 'Segoe UI', Inter,
+    Roboto, sans-serif;
+  /* Bangla: Hind Siliguri / Noto if installed, else macOS Kohinoor Bangla / Bangla Sangam MN */
+  --bangla: 'Hind Siliguri', 'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Bangla MN', sans-serif;
+  --pad: 88px;
+}
+
+.post.dark {
+  --frame: #090909;
+  --bg: #111211;
+  --card: #191a19;
+  --card-2: #222423;
+  --line: #2a2c2b;
+  --text: #edece8;
+  --muted: #8f8d87;
+  --ink: #f1f0ec;
+  --ink-text: #111111;
+  --t1: #5fbfb0;
+  --t2: #3f988b;
+  --t3: #2b6c64;
+  --t4: #1f3d39;
+  --sand: #4a463f;
+  --empty: #242625;
+  --badge-bg: #1b3a33;
+  --badge-text: #8fe0c4;
+  --logo: url('assets/logo-white.svg');
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: #d8d6d0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px;
+  -webkit-font-smoothing: antialiased;
+}
+.is-render body {
+  gap: 0;
+  padding: 0;
+}
+/* freeze the orb at a nice frame for stills */
+.is-render .orb i {
+  animation-play-state: paused !important;
+  animation-delay: -1.7s !important;
+}
+
+/* ---------- post frame & sizes ---------- */
+.post {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 30px/1.35 var(--sans);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+}
+.post.sq { width: 1080px; height: 1080px; }          /* Instagram / Facebook square */
+.post.pt { width: 1080px; height: 1350px; }          /* portrait 4:5 */
+.post.st { width: 1080px; height: 1920px; --pad: 96px; } /* story / reel cover 9:16 */
+.post.og { width: 1200px; height: 630px; --pad: 64px; font-size: 24px; } /* link preview */
+.post.frame { background: var(--frame); }
+.post.card-bg { background: var(--card); }
+
+/* stories: keep text out of the top 250px / bottom 250px UI zones */
+.post.st .safe { position: absolute; inset: 250px var(--pad) 250px; display: flex; flex-direction: column; }
+
+.grow { flex: 1; }
+.row { display: flex; align-items: center; gap: 20px; }
+.col { display: flex; flex-direction: column; }
+.center { align-items: center; text-align: center; justify-content: center; }
+.between { justify-content: space-between; }
+
+/* ---------- type ---------- */
+.eyebrow {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.display {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  font-size: 132px;
+}
+.display.xl { font-size: 168px; }
+.display.l { font-size: 112px; }
+.display.m { font-size: 88px; letter-spacing: -0.04em; line-height: 1.02; }
+.display.s { font-size: 64px; letter-spacing: -0.035em; line-height: 1.05; }
+.display .soft, .soft { color: var(--muted); }
+.display .teal, .teal { color: var(--t1); }
+.lede { font-size: 34px; line-height: 1.35; color: var(--muted); margin: 0; letter-spacing: -0.01em; }
+.fine { font-size: 17px; line-height: 1.4; color: var(--muted); }
+
+/* Bangla text: never use negative tracking, give it more line-height */
+.bn { font-family: var(--bangla); letter-spacing: 0 !important; }
+.display.bn { line-height: 1.22; font-weight: 600; }
+.lede.bn { line-height: 1.55; }
+
+/* ---------- components ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 24px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.center > .badge { align-self: center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  align-self: flex-start;
+  background: var(--ink);
+  color: var(--ink-text);
+  border-radius: 999px;
+  padding: 24px 40px;
+  font-size: 28px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn.ghost { background: transparent; color: var(--text); border: 2px solid var(--line); }
+.center > .btn { align-self: center; }
+
+kbd, .kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  padding: 0.12em 0.5em;
+  border-radius: 0.32em;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  color: var(--text);
+  font: 600 0.82em/1.2 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 0.06em;
+}
+.dark kbd, .dark .kbd { background: var(--card-2); }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 36px;
+  padding: 48px;
+}
+.card.white { background: var(--bg); }
+.card.ink { background: var(--ink); color: var(--ink-text); border-color: var(--ink); }
+
+/* logo lockup: waveform + wordmark */
+.lockup { display: inline-flex; align-items: center; gap: 16px; font-weight: 600; font-size: 34px; letter-spacing: -0.02em; }
+.lockup::before {
+  content: '';
+  width: 1.6em;
+  height: 1.06em;
+  background: var(--logo) center / contain no-repeat;
+}
+.lockup.lg { font-size: 48px; }
+.app-icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+/* footer row: lockup left, meta right */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 24px;
+  color: var(--muted);
+}
+.foot .lockup { color: var(--text); font-size: 32px; }
+
+/* big orb: clip to avoid square blur artifacts */
+.orb.big { --blur: 8px; clip-path: circle(50%); box-shadow: none; }
+.orb-glow { filter: drop-shadow(0 40px 60px rgba(0,0,0,.18)); }
+
+/* recording pill (black capsule, orb + white bars) */
+.rec {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 22px;
+  height: 104px;
+  padding: 0 44px 0 18px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 30px 80px rgba(0,0,0,.25);
+  color: #f4f4f4;
+  font-size: 30px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rec .orb { --blur: 6px; width: 68px; flex: none; clip-path: circle(50%); }
+.rec .bars { display: flex; align-items: center; gap: 7px; height: 56px; }
+.rec .bars i { width: 7px; border-radius: 7px; background: #fff; }
+
+/* teal bars / gauge helpers */
+.tbar { height: 22px; border-radius: 11px; background: var(--empty); overflow: hidden; }
+.tbar > b { display: block; height: 100%; border-radius: 11px; background: var(--t1); }
+
+/* check / cross list */
+.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.ticks li { display: flex; gap: 18px; align-items: baseline; }
+.ticks li::before { content: '✓'; color: var(--t1); font-weight: 700; flex: none; width: 1em; }
+.ticks li.no::before { content: '–'; color: var(--muted); }
+
+/* app window mock */
+.win {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.10);
+  overflow: hidden;
+}
+.win-bar { display: flex; gap: 12px; padding: 22px 26px; border-bottom: 2px solid var(--line); background: var(--card); }
+.win-bar i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
+.win-body { padding: 36px; }
+
+/* text caret for dictation mocks */
+.caret { display: inline-block; width: 4px; height: 1.05em; background: var(--t1); vertical-align: -0.15em; margin-left: 3px; border-radius: 2px; }
+.strike { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 3px; }
+.um { color: #b0ada5; }
+
+/* slide counter for carousels */
+.counter { font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; }
+.dots { display: flex; gap: 10px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--text); }

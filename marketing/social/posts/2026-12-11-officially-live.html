@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Post · Officially live (1080×1350)</title>
+<link rel="stylesheet" href="../brand.css" />
+<style>
+  /* Launch post. Palette rule: one blue→purple accent (CTA + pedestal edge + sparkle),
+     everything else black / white / grey. 60% white-grey, 30% black, 10% accent. */
+  .live {
+    --blue: #3d63ff;
+    --violet: #8b45f0;
+    --accent: linear-gradient(90deg, var(--blue), var(--violet));
+    padding: 0;
+    align-items: center;
+    text-align: center;
+    background:
+      radial-gradient(900px 600px at 0% 0%, rgba(196, 220, 255, 0.55), transparent 70%),
+      radial-gradient(700px 500px at 100% 18%, rgba(214, 226, 255, 0.45), transparent 70%),
+      linear-gradient(180deg, #f7f8fa 0%, #f3f3f1 100%);
+  }
+  /* faint grid that fades out toward the edges */
+  .live .grid {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.045) 0 1px, transparent 1px 90px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.045) 0 1px, transparent 1px 90px);
+    -webkit-mask-image: radial-gradient(70% 55% at 50% 32%, #000 0%, transparent 80%);
+    background-position: 45px 0;
+  }
+  .live > *:not(.grid) { position: relative; }
+
+  .live .top { margin-top: 68px; }
+  .live .lockup { font-size: 38px; }
+
+  .live h1 { margin: 54px 0 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; }
+  .live h1 .l1 { display: inline-flex; align-items: flex-start; gap: 14px; font-size: 76px; font-weight: 400; color: #2a2a29; letter-spacing: -0.035em; }
+  .live h1 .l2 {
+    display: block;
+    margin-top: 6px;
+    font-size: 136px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #121212 30%, #5c5b58 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .live .spark { width: 46px; margin-top: -4px; }
+
+  .live .sub { margin-top: 22px; font-size: 32px; color: var(--muted); line-height: 1.5; }
+
+  /* split CTA pill: white label + accent segment */
+  .live .cta {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 18px 40px rgba(76, 80, 240, 0.22), inset 0 0 0 1px rgba(255,255,255,.35);
+    font-size: 28px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .live .cta b { background: #fff; color: #121212; font-weight: 600; padding: 17px 34px; border-radius: 999px; }
+  .live .cta span { color: #fff; padding: 0 34px 0 28px; letter-spacing: 0.01em; }
+
+  /* ---------- hero: the KothaFlow app window on a stage ---------- */
+  .live .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 650px; }
+
+  /* the window is drawn at the app's real pixel size, then scaled up */
+  .live .appwin {
+    position: absolute; z-index: 2;
+    left: 50%; top: 40px;
+    width: 560px; height: 272px;
+    margin-left: -280px;
+    transform: scale(1.56); transform-origin: top center;
+    display: grid; grid-template-columns: 50px 1fr;
+    background: var(--frame);
+    border-radius: 16px;
+    border: 1px solid #dedcd5;
+    box-shadow: 0 30px 60px rgba(0,0,0,.14), 0 6px 14px rgba(0,0,0,.06);
+    text-align: left;
+    font: 400 9px/1.45 var(--sans);
+    color: var(--text);
+    overflow: hidden;
+  }
+  .appwin .rail { display: flex; flex-direction: column; align-items: center; padding: 30px 0 10px; gap: 4px; position: relative; }
+  .appwin .lights { position: absolute; top: 9px; left: 9px; display: flex; gap: 4px; }
+  .appwin .lights i { width: 6px; height: 6px; border-radius: 50%; background: #d6d3cc; }
+  .appwin .rlogo { width: 22px; height: 15px; background: url('../assets/logo.svg') center/contain no-repeat; margin: 2px 0 10px; }
+  .appwin .rb { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+  .appwin .rb.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .appwin .rb svg { width: 14px; height: 14px; }
+  .appwin .rfoot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .appwin .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--t2); margin-bottom: 4px; }
+
+  .appwin .content { margin: 7px 7px 7px 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow: hidden; }
+  .appwin .eb { font-size: 6.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .appwin .hero { display: flex; justify-content: space-between; align-items: center; height: 84px; }
+  .appwin .hero h4 { margin: 4px 0 5px; font-size: 25px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+  .appwin .hero p { margin: 0; color: var(--muted); font-size: 8.5px; }
+  .appwin kbd { font-size: 7.5px; padding: 0 4px; border-width: 1px; border-bottom-width: 2px; border-radius: 4px; background: var(--bg); }
+  .appwin .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .appwin .sc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; height: 122px; display: flex; flex-direction: column; }
+  .appwin .num { font-size: 22px; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; }
+  .appwin .numrow { display: flex; justify-content: space-between; align-items: flex-start; }
+  .appwin .bdg { background: var(--badge-bg); color: var(--badge-text); font-size: 6.5px; font-weight: 600; padding: 2px 5px; border-radius: 4px; }
+  .appwin .rule { height: 1px; background: var(--line); margin: 8px 0 6px; }
+  .appwin .kv { display: flex; justify-content: space-between; font-size: 8px; padding: 2px 0; }
+  .appwin .kv i { font-style: normal; color: var(--muted); }
+  .appwin .gauge { width: 92px; margin: 6px auto 0; position: relative; }
+  .appwin .gauge path { fill: none; stroke-width: 15; stroke-linecap: round; }
+  .appwin .gauge-label { position: absolute; inset: auto 0 0; text-align: center; line-height: 1.15; font-size: 6.5px; color: var(--muted); }
+  .appwin .gauge-label b { display: block; font-size: 13px; color: var(--text); font-weight: 550; }
+  .appwin .story { margin: 0; font-size: 8px; color: var(--muted); }
+  .appwin .spark { margin-top: auto; display: flex; align-items: flex-end; gap: 2px; height: 34px; }
+  .appwin .spark b { flex: 1; background: var(--t1); border-radius: 2px; }
+  .appwin .spark b.z { background: var(--empty); }
+
+  /* the big grey orb breaks out of the window's hero */
+  .live .bigorb { position: absolute; z-index: 3; width: 236px; right: 112px; top: -44px; --blur: 9px; clip-path: circle(50%); }
+  .live .bigorb-wrap { position: absolute; z-index: 3; right: 112px; top: -44px; width: 236px; height: 236px; border-radius: 50%; box-shadow: 0 40px 70px rgba(0,0,0,.22); }
+
+  /* recording pill with the white waveform, overlapping bottom-left */
+  .live .scene .rec { position: absolute; z-index: 4; left: 50%; top: 404px; transform: translateX(-50%); }
+
+  /* pedestal: black block with a thin accent edge */
+  .live .ped { position: absolute; left: -60px; right: -60px; bottom: 0; height: 210px; }
+  .live .ped .topf {
+    height: 96px;
+    clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, #e4e4e1, #cfcfcb);
+  }
+  .live .ped .edge { height: 4px; background: var(--accent); box-shadow: 0 0 26px 4px rgba(110, 80, 250, 0.45); }
+  .live .ped .front {
+    height: 110px;
+    background: linear-gradient(180deg, #0d0d0e, #050505);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 148px;
+    font-size: 24px;
+    color: #8f8d87;
+  }
+  .live .ped .front b { color: #f1f0ec; font-weight: 500; }
+  .live .shadow { position: absolute; z-index: 1; left: 50%; bottom: 128px; width: 820px; height: 60px; margin-left: -410px; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); }
+</style>
+</head>
+<body>
+<section class="post pt live">
+  <div class="grid"></div>
+
+  <div class="top"><span class="lockup">KothaFlow</span></div>
+
+  <h1>
+    <span class="l1">We are
+      <svg class="spark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d63ff"/><stop offset="1" stop-color="#8b45f0"/></linearGradient></defs>
+        <path d="M30 4 C31.5 16 34 18.5 46 20 C34 21.5 31.5 24 30 36 C28.5 24 26 21.5 14 20 C26 18.5 28.5 16 30 4Z" fill="url(#sg)"/>
+        <path d="M10 28 C10.7 33.5 12 34.8 17.5 35.5 C12 36.2 10.7 37.5 10 43 C9.3 37.5 8 36.2 2.5 35.5 C8 34.8 9.3 33.5 10 28Z" fill="#8b45f0" opacity=".75"/>
+      </svg>
+    </span>
+    <span class="l2">Officially Live</span>
+  </h1>
+
+  <p class="sub bn">বিনামূল্যে ভয়েস টাইপিং — বাংলা আর ইংরেজি, দুটোতেই।</p>
+
+  <div class="cta">
+    <b>Download free</b><span>৳0 · Mac &amp; Windows</span>
+  </div>
+
+  <div class="scene">
+    <div class="shadow"></div>
+    <div class="ped">
+      <div class="topf"></div>
+      <div class="edge"></div>
+      <div class="front"><b>Hold a key. Speak. Let go.</b><span>@sahan_islaam</span></div>
+    </div>
+    <div class="appwin">
+      <aside class="rail">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="rlogo"></div>
+        <div class="rb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
+        <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div>
+        <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></div>
+        <div class="rfoot">
+          <span class="dot"></span>
+          <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/></svg></div>
+        </div>
+      </aside>
+      <div class="content">
+        <div class="hero">
+          <div>
+            <div class="eb">Insights</div>
+            <h4>Your voice,<br />on the page.</h4>
+            <p>Hold <kbd>Right ⌥</kbd>, speak, let go. Double-tap for hands-free.</p>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="sc">
+            <div class="num">128</div>
+            <div class="eb">Words per minute</div>
+            <div class="gauge">
+              <svg viewBox="0 0 160 96"><path d="M 14 86 A 66 66 0 0 1 146 86" pathLength="100" stroke="#e9e6df"/><path d="M 14 86 A 66 66 0 0 1 146 86" pathLength="100" stroke="#1d5b57" stroke-dasharray="64 100"/></svg>
+              <div class="gauge-label">vs typing<b>3.2×</b></div>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="num">1,204</div>
+            <div class="eb">Fixes made by KothaFlow</div>
+            <div class="rule"></div>
+            <div class="kv"><span>986 words cleaned</span><i>i</i></div>
+            <div class="kv"><span>218 dictionary fixes</span><i>i</i></div>
+            <div class="kv"><span>6h 12m saved</span><i>i</i></div>
+          </div>
+          <div class="sc">
+            <div class="numrow"><div class="num">18,420</div><span class="bdg">↗ 860 today</span></div>
+            <div class="eb">Total words dictated</div>
+            <div class="rule"></div>
+            <p class="story">Hold the key and keep talking.</p>
+            <div class="spark"><b style="height:30%"></b><b style="height:55%"></b><b class="z" style="height:8%"></b><b style="height:42%"></b><b style="height:70%"></b><b style="height:48%"></b><b style="height:62%"></b><b class="z" style="height:8%"></b><b style="height:38%"></b><b style="height:80%"></b><b style="height:58%"></b><b style="height:66%"></b><b style="height:90%"></b><b style="height:100%"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bigorb-wrap"></div>
+    <div class="orb big bigorb"><i></i><i></i><i></i><i></i><span></span></div>
+
+    <div class="rec">
+      <div class="orb"><i></i><i></i><i></i><i></i><span></span></div>
+      <div class="bars"><i style="height:30%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:48%"></i><i style="height:74%"></i><i style="height:100%"></i><i style="height:56%"></i><i style="height:82%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:26%"></i><i style="height:46%"></i></div>
+      <span>Listening…</span>
+    </div>
+  </div>
+</section>
+</body>
+</html>

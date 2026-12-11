@@ -1,0 +1,69 @@
+/* Monochrome Siri-like orb, shared by the main window and the recording pill.
+   Set --lvl (0..1) on the orb or a parent to make it react to the voice. */
+
+.orb {
+  --blur: 7px;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 55%, #f5f5f5 0%, #cfcfcf 55%, #8d8d8d 100%);
+  box-shadow:
+    inset 0 -6px 18px rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.12);
+  transform: scale(calc(1 + var(--lvl, 0) * 0.32));
+  transition: transform 90ms ease-out;
+}
+.orb i {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  filter: blur(var(--blur));
+}
+/* swirling grey/black/white bands */
+.orb i:nth-child(1) {
+  background: conic-gradient(from 20deg, #ffffff, #a3a3a3 18%, #1b1b1b 34%, #7d7d7d 48%, #f4f4f4 60%, #3a3a3a 78%, #d9d9d9 90%, #ffffff);
+  animation: orb-spin 8s linear infinite;
+}
+/* bright fold, like light catching silk */
+.orb i:nth-child(2) {
+  inset: -10%;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.95) 49%, transparent 62%);
+  mix-blend-mode: screen;
+  animation: orb-spin 5.5s linear infinite reverse;
+}
+/* dark core that drifts */
+.orb i:nth-child(3) {
+  background: radial-gradient(circle at 62% 66%, rgba(0, 0, 0, 0.9) 0 12%, transparent 36%);
+  mix-blend-mode: multiply;
+  animation: orb-spin 10s linear infinite;
+}
+.orb i:nth-child(4) {
+  background: radial-gradient(ellipse at 40% 30%, rgba(255, 255, 255, 0.85) 0 10%, transparent 34%);
+  mix-blend-mode: screen;
+  animation: orb-drift 6s ease-in-out infinite alternate;
+}
+.orb span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.55), transparent 30%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.35);
+}
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orb-drift {
+  from {
+    transform: translate(-8%, 4%) scale(0.95);
+  }
+  to {
+    transform: translate(8%, -4%) scale(1.08);
+  }
+}
+
